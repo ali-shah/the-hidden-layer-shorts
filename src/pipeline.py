@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from dotenv import load_dotenv
 
+from ai_video_engine import generate_story_clips
 from animator import generate_thumbnails, render_short_video
 from broll_engine import resolve_beat_visuals
 from sound_design import generate_scene_soundscape, mix_voice_and_soundscape
@@ -26,13 +27,19 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_DIR = ROOT / "output"
 
 
-def run_slot(slot: str, do_upload: bool = False, discover: bool = False) -> dict:
-    print(f"\n=== [{slot.upper()}] Selecting topic ===", flush=True)
+def run_slot(
+    slot: str,
+    do_upload: bool = False,
+    discover: bool = False,
+    video_engine: str = "auto",
+) -> dict:
+    print(f"\n=== [{slot.upper()}] Selecting topic (video_engine={video_engine}) ===", flush=True)
     topic = pick_topic_for_slot(slot, force_discover=discover)
     print(f"Topic: {topic['title']} ({topic['pillar']})", flush=True)
 
     date_tag = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    job_dir = OUTPUT_DIR / f"{date_tag}_{slot}_{topic['id']}"
+    suffix = f"_{video_engine}" if video_engine in ("omni", "veo") else ""
+    job_dir = OUTPUT_DIR / f"{date_tag}_{slot}_{topic['id']}{suffix}"
     work_dir = job_dir / "work"
     job_dir.mkdir(parents=True, exist_ok=True)
 
@@ -44,6 +51,16 @@ def run_slot(slot: str, do_upload: bool = False, discover: bool = False) -> dict
         flush=True,
     )
 
+    if video_engine in ("omni", "veo"):
+        print(f"[{slot.upper()}] Generating continuous story clips with {video_engine.upper()}...", flush=True)
+        generate_story_clips(
+            engine=video_engine,
+            topic=topic,
+            timed_beats=timed_beats,
+            root_dir=ROOT,
+            resolution=os.getenv("AI_VIDEO_RESOLUTION", "720p"),
+        )
+
     print(f"[{slot.upper()}] Resolving per-beat REAL MOTION VIDEO B-roll clips...", flush=True)
     beat_visuals = resolve_beat_visuals(
         topic=topic,
@@ -51,6 +68,7 @@ def run_slot(slot: str, do_upload: bool = False, discover: bool = False) -> dict
         root_dir=ROOT,
         work_dir=work_dir,
         fps=30,
+        video_engine=video_engine,
     )
     scene_summary = [bv.source_label for bv in beat_visuals]
     video_count = sum(1 for bv in beat_visuals if bv.kind == "video")
@@ -75,7 +93,7 @@ def run_slot(slot: str, do_upload: bool = False, discover: bool = False) -> dict
     )
 
     print(f"[{slot.upper()}] Rendering full-bleed 1080x1920 video-B-roll Short...", flush=True)
-    video_path = job_dir / f"{topic['id']}_short.mp4"
+    video_path = job_dir / f"{topic['id']}{suffix}_short.mp4"
     render_short_video(
         topic=topic,
         timed_beats=timed_beats,
@@ -93,6 +111,7 @@ def run_slot(slot: str, do_upload: bool = False, discover: bool = False) -> dict
 
     metadata_out = {
         "slot": slot,
+        "video_engine": video_engine,
         "topic_id": topic["id"],
         "pillar": topic["pillar"],
         "title": topic["title"],
@@ -134,6 +153,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="The Hidden Layer — Automated 3x/day YouTube Shorts")
     parser.add_argument("--slot", choices=["morning", "afternoon", "evening"], default="morning")
     parser.add_argument("--all-slots", action="store_true", help="Run morning, afternoon, and evening sequentially")
+    parser.add_argument(
+        "--video-engine",
+        choices=["auto", "omni", "veo"],
+        default=os.getenv("VIDEO_ENGINE", "auto"),
+        help="Visual engine: 'omni' (Gemini Omni 1.2 Flash), 'veo' (Veo 3.1 GA on Vertex AI), or 'auto'",
+    )
     parser.add_argument("--upload", action="store_true", help="Upload directly to YouTube Data API v3")
     parser.add_argument("--discover", action="store_true", help="Force LLM topic discovery")
     args = parser.parse_args()
@@ -141,12 +166,12 @@ def main() -> None:
     slots = ["morning", "afternoon", "evening"] if args.all_slots else [args.slot]
     results = []
     for s in slots:
-        results.append(run_slot(s, do_upload=args.upload, discover=args.discover))
+        results.append(run_slot(s, do_upload=args.upload, discover=args.discover, video_engine=args.video_engine))
 
     print("\n=== PIPELINE SUMMARY ===", flush=True)
     for r in results:
         print(
-            f"- [{r['slot'].upper()}] {r['title']} ({r['duration_seconds']}s, "
+            f"- [{r['slot'].upper()} | {r['video_engine']}] {r['title']} ({r['duration_seconds']}s, "
             f"{r['video_broll_clips']}/{len(r['visual_scenes'])} live video clips) -> {r['video_file']}",
             flush=True,
         )

@@ -268,13 +268,15 @@ def resolve_beat_visuals(
     root_dir: Path,
     work_dir: Path,
     fps: int = 30,
+    video_engine: str = "auto",
 ) -> List[BeatVisualSource]:
     """
-    Resolve high-quality motion video B-roll (Pexels / Pixabay / local MP4) and
-    bespoke 3D cutaway scenes for every beat, with strict black-frame rejection.
+    Resolve high-quality motion video B-roll (Gemini Omni / Veo 3.1 / Pexels / Pixabay / local MP4)
+    and bespoke 3D cutaway scenes for every beat, with strict black-frame rejection.
     """
     topic_id = topic["id"]
     broll_dir = root_dir / "assets" / "broll" / topic_id
+    engine_dir = broll_dir / video_engine if video_engine in ("omni", "veo") else None
     cache_dir = work_dir / "broll_video_cache"
     norm_dir = work_dir / "broll_normalized"
     cache_dir.mkdir(parents=True, exist_ok=True)
@@ -293,6 +295,15 @@ def resolve_beat_visuals(
         query = beat.get("video_query") or beat.get("broll_query", "")
         alt_query = beat.get("alt_video_query", "")
         norm_mp4 = norm_dir / f"beat_{idx:02d}_norm.mp4"
+
+        # 0. AI-generated engine-specific clip (assets/broll/<topic>/<omni|veo>/beat_XX.mp4)
+        if engine_dir is not None:
+            ai_vid = engine_dir / f"beat_{idx:02d}.mp4"
+            if ai_vid.exists():
+                out = _normalize_video_clip(ai_vid, norm_mp4, dur, fps=fps)
+                if out:
+                    sources.append(BeatVisualSource("video", video_path=out, source_label=f"{video_engine}:{ai_vid.name}"))
+                    continue
 
         # 1. Local curated video clip (assets/broll/<topic_id>/beat_XX.{mp4,webm})
         for ext in (".mp4", ".webm"):
