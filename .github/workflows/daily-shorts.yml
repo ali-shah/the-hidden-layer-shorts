@@ -24,6 +24,15 @@ on:
         required: true
         default: true
         type: boolean
+      video_engine:
+        description: 'Video visual engine (omni = Gemini Omni 1.2 Flash)'
+        required: true
+        default: 'omni'
+        type: choice
+        options:
+          - omni
+          - auto
+          - veo
 
 permissions:
   contents: write
@@ -74,13 +83,19 @@ jobs:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          VIDEO_ENGINE: ${{ vars.VIDEO_ENGINE || 'omni' }}
+          AI_VIDEO_RESOLUTION: ${{ vars.AI_VIDEO_RESOLUTION || '720p' }}
           DEFAULT_PRIVACY: public
         run: |
           UPLOAD_FLAG="--upload"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.upload }}" = "false" ]; then
-            UPLOAD_FLAG=""
+          ENGINE="$VIDEO_ENGINE"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            ENGINE="${{ inputs.video_engine }}"
+            if [ "${{ inputs.upload }}" = "false" ]; then
+              UPLOAD_FLAG=""
+            fi
           fi
-          python3 src/pipeline.py --slot "${{ steps.slot_picker.outputs.slot }}" $UPLOAD_FLAG
+          python3 src/pipeline.py --slot "${{ steps.slot_picker.outputs.slot }}" --video-engine "$ENGINE" $UPLOAD_FLAG
 
       - name: Commit updated published history
         run: |
