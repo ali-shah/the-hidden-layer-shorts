@@ -98,73 +98,56 @@
         "label": "THE INSTANT CRINGE",
         "diagram": "sound_waves",
         "metric": "VOICE CONFRONTATION EFFECT",
+        "start_frame": "assets/broll/recorded-voice-weird/beat_00.jpg",
+        "end_frame": "assets/broll/recorded-voice-weird/beat_01.jpg",
+        "motion_prompt": "Smooth, unbroken 3D documentary camera push: glide smoothly toward the dark titanium smartphone displaying the glowing electric-cyan voice waveform, then dive seamlessly inside the brushed-metal microphone port revealing luminous cyan sound waves entering the precision MEMS silicon sensor.",
         "video_query": "smartphone screen audio",
-        "alt_video_query": "person using smartphone",
         "sound_cue": "phone_chime",
-        "narration": "Hit play on a voice memo of yourself and instantly your brain cringes. It sounds higher, thinner, and like a total stranger."
-      },
-      {
-        "label": "NOT A BAD MIC",
-        "diagram": "mic_check",
-        "metric": "MEMS MIC · ACCURATE CAPTURE",
-        "video_query": "microphone recording studio",
-        "alt_video_query": "audio studio mixer",
-        "sound_cue": "mic_room",
-        "narration": "You blame your phone mic, yet everyone else on that recording sounds normal. The distortion is inside your head."
+        "narration": "Hit play on a voice memo and instantly your brain cringes. You blame the phone mic, yet everyone else sounds completely normal."
       },
       {
         "label": "TRACK ONE: AIR",
         "diagram": "air_path",
         "metric": "AIR CONDUCTION · 343 M/S",
+        "start_frame": "assets/broll/recorded-voice-weird/beat_01.jpg",
+        "end_frame": "assets/broll/recorded-voice-weird/beat_02.jpg",
+        "motion_prompt": "Smooth, unbroken 3D documentary transition: camera pulls cleanly out of the glowing cyan MEMS sensor into dark midnight studio space where an obsidian-glass translucent profile of a human head forms, radiating electric-cyan sound wave rings from the mouth through open air into the outer ear.",
         "video_query": "sound wave ripple water",
-        "alt_video_query": "people talking street",
         "sound_cue": "air_waves",
-        "narration": "When friends hear you talk, sound waves travel strictly through the air into their ears. That is the only voice they know."
-      },
-      {
-        "label": "TRACK TWO: BONE",
-        "diagram": "bone_path",
-        "metric": "BONE CONDUCTION · SKULL PATH",
-        "video_query": "human skull anatomy 3d",
-        "alt_video_query": "mri brain scan animation",
-        "sound_cue": "bone_sub",
-        "narration": "When you speak, though, you hear a secret second track. Vibrations travel straight through your jaw and skull directly into your inner ear."
+        "narration": "When friends hear you speak, sound waves travel strictly through the air into their ears. That is the only voice they know."
       },
       {
         "label": "THE SKULL SUBWOOFER",
-        "diagram": "bass_boost",
-        "metric": "LOW FREQUENCIES · +6 dB BASS",
-        "video_query": "speaker subwoofer vibration",
-        "alt_video_query": "sound frequency cymatics",
+        "diagram": "bone_path",
+        "metric": "BONE CONDUCTION · +6 dB BASS",
+        "start_frame": "assets/broll/recorded-voice-weird/beat_02.jpg",
+        "end_frame": "assets/broll/recorded-voice-weird/beat_03.jpg",
+        "motion_prompt": "Smooth, unbroken 3D anatomical transition: the translucent head seamlessly cross-fades into a dramatic X-ray cutaway of the human skull and jawbone as warm amber-gold deep bass vibration rings pulse upward from the vocal cords through dense bone straight into the glowing golden inner-ear cochlea.",
+        "video_query": "human skull anatomy 3d",
         "sound_cue": "bone_sub",
-        "narration": "Dense bone carries deep bass far better than air. Your skull works like a built-in subwoofer adding warmth nobody else hears."
+        "narration": "When you talk, though, vibrations travel straight through your jaw and skull. Dense bone boosts deep bass like a hidden built-in subwoofer."
       },
       {
         "label": "THE MISSING BASS",
         "diagram": "mic_strip",
         "metric": "AIR TRACK ONLY · THINNER TONE",
+        "start_frame": "assets/broll/recorded-voice-weird/beat_03.jpg",
+        "end_frame": "assets/broll/recorded-voice-weird/beat_04.jpg",
+        "motion_prompt": "Smooth, unbroken 3D acoustic transition: glide seamlessly from the glowing skull cutaway into a macro dark-studio view of a brushed-metal condenser microphone capsule capturing only the thin sharp electric-cyan air waves while warm golden bass waves fade away behind a sleek glass acoustic barrier.",
         "video_query": "audio waveform equalizer",
-        "alt_video_query": "oscilloscope sound wave",
         "sound_cue": "mic_room",
-        "narration": "Microphones only capture the air track. Strip away the skull bass, and your brain panics because it breaks your mental image."
-      },
-      {
-        "label": "TRY THIS TEST",
-        "diagram": "ear_test",
-        "metric": "LIVE DEMO · PLUG YOUR EARS",
-        "video_query": "headphones music listening",
-        "alt_video_query": "human ear sound",
-        "sound_cue": "bone_sub",
-        "narration": "Plug your ears and hum right now. Hear that booming bass? That is pure bone conduction."
+        "narration": "Microphones only capture the air track. Strip away that warm skull bass, and your brain panics because it breaks your mental image."
       },
       {
         "label": "THE HIDDEN LAYER",
         "diagram": "payoff",
         "metric": "TWO-TRACK ACOUSTIC ILLUSION",
+        "start_frame": "assets/broll/recorded-voice-weird/beat_04.jpg",
+        "end_frame": "assets/broll/recorded-voice-weird/beat_05.jpg",
+        "motion_prompt": "Smooth, unbroken 3D cinematic finale: the glass acoustic barrier dissolves cleanly as camera pulls gracefully back around the gleaming broadcast studio microphone floating in dark starry space, surrounded by perfectly harmonized interlocking electric-cyan and warm amber-gold acoustic light rings.",
         "video_query": "radio broadcast microphone",
-        "alt_video_query": "sound waves animation",
-        "sound_cue": "air_waves",
-        "narration": "Nobody else thinks your voice sounds weird. You are just meeting it without your skull's built-in bass filter."
+        "sound_cue": "bone_sub",
+        "narration": "Plug your ears and hum right now — that booming bass is bone conduction. Nobody thinks you sound weird; you just lost your filter."
       }
     ],
     "seo": {
@@ -197,74 +180,57 @@
       {
         "label": "2 AM RED LIGHT",
         "diagram": "traffic_signal",
-        "metric": "ZERO CAMERAS · AUTO TRIGGER",
+        "metric": "NOT A WEIGHT SCALE",
+        "start_frame": "assets/broll/traffic-light-inductive-loop/beat_00.jpg",
+        "end_frame": "assets/broll/traffic-light-inductive-loop/beat_01.jpg",
+        "motion_prompt": "Smooth, unbroken 3D documentary camera descent: glide down from the glowing red traffic light over the dark sedan on wet midnight asphalt, slicing seamlessly underground through the pavement cross-section to reveal a glowing octagonal copper wire coil buried two inches beneath the black tar seam.",
         "video_query": "traffic light night street",
-        "alt_video_query": "city traffic night cars",
         "sound_cue": "night_traffic",
-        "narration": "You roll up to an empty red light at two in the morning. No cameras overhead, yet seconds later it turns green just for you."
-      },
-      {
-        "label": "THE WEIGHT MYTH",
-        "diagram": "not_scale",
-        "metric": "MYTH · NOT A PRESSURE PLATE",
-        "video_query": "car driving asphalt road",
-        "alt_video_query": "car wheels highway",
-        "sound_cue": "night_traffic",
-        "narration": "Most drivers think there is a hidden scale under the road weighing their tires. There is not."
-      },
-      {
-        "label": "THE TAR LINES",
-        "diagram": "copper_loop",
-        "metric": "BURIED 2 INCHES · COPPER COIL",
-        "video_query": "road asphalt intersection",
-        "alt_video_query": "street intersection aerial",
-        "sound_cue": "electric_hum",
-        "narration": "Look down at those octagonal tar lines cut into the asphalt. Two inches underneath sits a simple loop of copper wire."
+        "narration": "You roll up to an empty red light at two in the morning. It is not weighing your tires. Two inches underground hides a copper coil."
       },
       {
         "label": "INVISIBLE FIELD",
         "diagram": "magnetic_field",
         "metric": "50 kHz MAGNETIC FIELD",
+        "start_frame": "assets/broll/traffic-light-inductive-loop/beat_01.jpg",
+        "end_frame": "assets/broll/traffic-light-inductive-loop/beat_02.jpg",
+        "motion_prompt": "Smooth, unbroken 3D physics transition: camera pivots closely around the buried glowing copper coil inside the asphalt cutaway as alternating electric current surges through the wire, projecting luminous emerald-green and cyan arched magnetic field lines rising smoothly up into the night lane.",
         "video_query": "magnetic field physics",
-        "alt_video_query": "electromagnet copper coil",
         "sound_cue": "electric_hum",
-        "narration": "A sidewalk controller sends alternating current through that coil, creating an invisible magnetic field humming above the lane."
+        "narration": "Look for those octagonal tar seams cut into the asphalt. Alternating current runs through that buried wire, humming an invisible magnetic field."
       },
       {
         "label": "GIANT METAL DETECTOR",
         "diagram": "eddy_currents",
-        "metric": "EDDY CURRENTS → FREQUENCY SHIFT",
+        "metric": "EDDY CURRENTS → SIGNAL SHIFT",
+        "start_frame": "assets/broll/traffic-light-inductive-loop/beat_02.jpg",
+        "end_frame": "assets/broll/traffic-light-inductive-loop/beat_03.jpg",
+        "motion_prompt": "Smooth, unbroken 3D X-ray engineering transition: a sleek metallic car chassis glides smoothly over the buried glowing copper loop as the green magnetic field lines warp into intense amber-gold eddy currents across the steel undercarriage, firing a bright signal pulse down the cable toward the roadside controller.",
         "video_query": "car engine metal mechanics",
-        "alt_video_query": "cars intersection timelapse",
         "sound_cue": "electric_hum",
-        "narration": "Park a steel car over it and your frame disturbs that field, shifting its frequency and telling the light a car arrived."
+        "narration": "Roll a steel car over it and your metal frame disturbs that field, shifting its frequency and signaling the controller that a car arrived."
       },
       {
         "label": "WHY BIKES GET STUCK",
         "diagram": "bike_gap",
-        "metric": "CARBON FIBER · LOW INDUCTANCE",
+        "metric": "PARK DIRECTLY ON TAR SEAM",
+        "start_frame": "assets/broll/traffic-light-inductive-loop/beat_03.jpg",
+        "end_frame": "assets/broll/traffic-light-inductive-loop/beat_04.jpg",
+        "motion_prompt": "Smooth, unbroken 3D macro transition: camera glides from the metallic chassis into a close-up of a sleek carbon-fiber bicycle wheel rolling cleanly onto the glowing black tar seam in dark night asphalt, where the emerald-green magnetic field glows brightest directly above the narrow buried copper wire.",
         "video_query": "bicycle city street traffic",
-        "alt_video_query": "cyclist riding road",
         "sound_cue": "bicycle_freewheel",
-        "narration": "That is why carbon fiber bikes can sit forever. Not enough metal to trip the coil."
-      },
-      {
-        "label": "THE PRO TRICK",
-        "diagram": "pro_tip",
-        "metric": "PARK DIRECTLY OVER TAR SEAM",
-        "video_query": "cycling street lane",
-        "alt_video_query": "bicycle wheel spinning",
-        "sound_cue": "bicycle_freewheel",
-        "narration": "Pro tip for riders: roll your wheels directly on top of the black tar seam where the field is strongest."
+        "narration": "That is why carbon-fiber bikes sit forever with too little metal. Riders should park right on the black tar seam where the field peaks."
       },
       {
         "label": "THE HIDDEN LAYER",
         "diagram": "payoff",
         "metric": "BURIED INDUCTIVE DETECTOR",
+        "start_frame": "assets/broll/traffic-light-inductive-loop/beat_04.jpg",
+        "end_frame": "assets/broll/traffic-light-inductive-loop/beat_05.jpg",
+        "motion_prompt": "Smooth, unbroken 3D cinematic finale: camera pulls smoothly upward from the glowing emerald asphalt seam into a sweeping aerial night shot of the wet city intersection as the traffic signal snaps brilliantly green and the car glides forward beneath a starry sky.",
         "video_query": "traffic light changing green",
-        "alt_video_query": "night highway cars",
         "sound_cue": "night_traffic",
-        "narration": "The road is not weighing you at all. You are parked right on top of a buried metal detector."
+        "narration": "Every time a midnight light flips green just for you, the road never weighed you. You parked right over a buried metal detector."
       }
     ],
     "seo": {

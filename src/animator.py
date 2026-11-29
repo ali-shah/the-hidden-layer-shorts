@@ -27,8 +27,21 @@ FPS = 30
 BG_COLOR = (11, 16, 32)
 GRID_COLOR = (22, 34, 62)
 
-FONT_BOLD_PATH = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
-FONT_REG_PATH = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+_FONTS_DIR = Path(__file__).resolve().parent.parent / "assets" / "fonts"
+FONT_BOLD_CANDIDATES = [
+    str(_FONTS_DIR / "DejaVuSans-Bold.ttf"),
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+    "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+    "/System/Library/Fonts/Helvetica.ttc",
+    "C:/Windows/Fonts/arialbd.ttf",
+]
+FONT_REG_CANDIDATES = [
+    str(_FONTS_DIR / "DejaVuSans.ttf"),
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    "/System/Library/Fonts/Supplemental/Arial.ttf",
+    "/System/Library/Fonts/Helvetica.ttc",
+    "C:/Windows/Fonts/arial.ttf",
+]
 
 
 def hex_to_rgb(hex_str: str) -> Tuple[int, int, int]:
@@ -37,9 +50,13 @@ def hex_to_rgb(hex_str: str) -> Tuple[int, int, int]:
 
 
 def load_font(size: int, bold: bool = True) -> ImageFont.FreeTypeFont:
-    path = FONT_BOLD_PATH if bold else FONT_REG_PATH
-    if Path(path).exists():
-        return ImageFont.truetype(path, size)
+    candidates = FONT_BOLD_CANDIDATES if bold else FONT_REG_CANDIDATES
+    for path in candidates:
+        if Path(path).exists():
+            try:
+                return ImageFont.truetype(path, size)
+            except Exception:
+                continue
     return ImageFont.load_default()  # type: ignore[return-value]
 
 

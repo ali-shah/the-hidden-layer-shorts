@@ -1,0 +1,57 @@
+========================================================================
+THE HIDDEN LAYER — GOOGLE FLOW VIDEO PACK (~40s SHORT | AFTERNOON)
+Topic: Why Your Own Voice Sounds So Weird Recorded
+========================================================================
+
+GOOGLE FLOW SETTINGS (Set these BEFORE clicking Generate):
+  • URL:           https://labs.google/fx/tools/flow
+  • Mode:          Frames to Video  (First Frame + Last Frame)
+  • Aspect Ratio:  9:16 (Portrait)
+  • Duration:      8 seconds
+  • Model:         Veo 3.1 Lite (10 credits/clip) or Veo 3.1 Fast (20 credits/clip)
+  • Outputs:       1  (IMPORTANT: change from 2 -> 1 so you don't pay double credits!)
+
+------------------------------------------------------------------------
+CLIP 1 of 5  ->  Save as: beat_00.mp4
+  Scene:       THE INSTANT CRINGE
+  First Frame: 01_beat_00.jpg
+  Last Frame:  02_beat_01.jpg
+  Prompt:
+  Smooth, unbroken 3D documentary camera push: glide smoothly toward the dark titanium smartphone displaying the glowing electric-cyan voice waveform, then dive seamlessly inside the brushed-metal microphone port revealing luminous cyan sound waves entering the precision MEMS silicon sensor. Silky cinematic camera motion, no text, no labels, no watermarks, no spoken dialogue.
+
+------------------------------------------------------------------------
+CLIP 2 of 5  ->  Save as: beat_01.mp4
+  Scene:       TRACK ONE: AIR
+  First Frame: 02_beat_01.jpg
+  Last Frame:  03_beat_02.jpg
+  Prompt:
+  Smooth, unbroken 3D documentary transition: camera pulls cleanly out of the glowing cyan MEMS sensor into dark midnight studio space where an obsidian-glass translucent profile of a human head forms, radiating electric-cyan sound wave rings from the mouth through open air into the outer ear. Silky cinematic camera motion, no text, no labels, no watermarks, no spoken dialogue.
+
+------------------------------------------------------------------------
+CLIP 3 of 5  ->  Save as: beat_02.mp4
+  Scene:       THE SKULL SUBWOOFER
+  First Frame: 03_beat_02.jpg
+  Last Frame:  04_beat_03.jpg
+  Prompt:
+  Smooth, unbroken 3D anatomical transition: the translucent head seamlessly cross-fades into a dramatic X-ray cutaway of the human skull and jawbone as warm amber-gold deep bass vibration rings pulse upward from the vocal cords through dense bone straight into the glowing golden inner-ear cochlea. Silky cinematic camera motion, no text, no labels, no watermarks, no spoken dialogue.
+
+------------------------------------------------------------------------
+CLIP 4 of 5  ->  Save as: beat_03.mp4
+  Scene:       THE MISSING BASS
+  First Frame: 04_beat_03.jpg
+  Last Frame:  05_beat_04.jpg
+  Prompt:
+  Smooth, unbroken 3D acoustic transition: glide seamlessly from the glowing skull cutaway into a macro dark-studio view of a brushed-metal condenser microphone capsule capturing only the thin sharp electric-cyan air waves while warm golden bass waves fade away behind a sleek glass acoustic barrier. Silky cinematic camera motion, no text, no labels, no watermarks, no spoken dialogue.
+
+------------------------------------------------------------------------
+CLIP 5 of 5  ->  Save as: beat_04.mp4
+  Scene:       THE HIDDEN LAYER
+  First Frame: 05_beat_04.jpg
+  Last Frame:  06_beat_05.jpg
+  Prompt:
+  Smooth, unbroken 3D cinematic finale: the glass acoustic barrier dissolves cleanly as camera pulls gracefully back around the gleaming broadcast studio microphone floating in dark starry space, surrounded by perfectly harmonized interlocking electric-cyan and warm amber-gold acoustic light rings. Silky cinematic camera motion, no text, no labels, no watermarks, no spoken dialogue.
+
+========================================================================
+WHEN DONE — RENDER THE FINAL 40-SECOND SHORT LOCALLY IN ONE COMMAND:
+  python3 src/import_flow_clips.py --slot afternoon --source ~/Downloads --render
+========================================================================

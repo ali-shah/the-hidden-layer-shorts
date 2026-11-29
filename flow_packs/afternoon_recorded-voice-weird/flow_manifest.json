@@ -1,0 +1,81 @@
+{
+  "slot": "afternoon",
+  "topic_id": "recorded-voice-weird",
+  "title": "Why Your Own Voice Sounds So Weird Recorded",
+  "flow_url": "https://labs.google/fx/tools/flow",
+  "settings": {
+    "mode": "Frames to Video (First Frame + Last Frame)",
+    "aspect_ratio": "9:16",
+    "duration_seconds": 8,
+    "outputs_per_clip": 1,
+    "recommended_model": "Veo 3.1 Lite or Veo 3.1 Fast"
+  },
+  "target_clips_dir": "assets/broll/recorded-voice-weird/flow",
+  "clips": [
+    {
+      "clip_index": 1,
+      "save_as": "beat_00.mp4",
+      "label": "THE INSTANT CRINGE",
+      "first_frame": "01_beat_00.jpg",
+      "first_frame_path": "flow_packs/afternoon_recorded-voice-weird/01_beat_00.jpg",
+      "last_frame": "02_beat_01.jpg",
+      "last_frame_path": "flow_packs/afternoon_recorded-voice-weird/02_beat_01.jpg",
+      "duration_seconds": 8,
+      "aspect_ratio": "9:16",
+      "outputs": 1,
+      "prompt": "Smooth, unbroken 3D documentary camera push: glide smoothly toward the dark titanium smartphone displaying the glowing electric-cyan voice waveform, then dive seamlessly inside the brushed-metal microphone port revealing luminous cyan sound waves entering the precision MEMS silicon sensor. Silky cinematic camera motion, no text, no labels, no watermarks, no spoken dialogue."
+    },
+    {
+      "clip_index": 2,
+      "save_as": "beat_01.mp4",
+      "label": "TRACK ONE: AIR",
+      "first_frame": "02_beat_01.jpg",
+      "first_frame_path": "flow_packs/afternoon_recorded-voice-weird/02_beat_01.jpg",
+      "last_frame": "03_beat_02.jpg",
+      "last_frame_path": "flow_packs/afternoon_recorded-voice-weird/03_beat_02.jpg",
+      "duration_seconds": 8,
+      "aspect_ratio": "9:16",
+      "outputs": 1,
+      "prompt": "Smooth, unbroken 3D documentary transition: camera pulls cleanly out of the glowing cyan MEMS sensor into dark midnight studio space where an obsidian-glass translucent profile of a human head forms, radiating electric-cyan sound wave rings from the mouth through open air into the outer ear. Silky cinematic camera motion, no text, no labels, no watermarks, no spoken dialogue."
+    },
+    {
+      "clip_index": 3,
+      "save_as": "beat_02.mp4",
+      "label": "THE SKULL SUBWOOFER",
+      "first_frame": "03_beat_02.jpg",
+      "first_frame_path": "flow_packs/afternoon_recorded-voice-weird/03_beat_02.jpg",
+      "last_frame": "04_beat_03.jpg",
+      "last_frame_path": "flow_packs/afternoon_recorded-voice-weird/04_beat_03.jpg",
+      "duration_seconds": 8,
+      "aspect_ratio": "9:16",
+      "outputs": 1,
+      "prompt": "Smooth, unbroken 3D anatomical transition: the translucent head seamlessly cross-fades into a dramatic X-ray cutaway of the human skull and jawbone as warm amber-gold deep bass vibration rings pulse upward from the vocal cords through dense bone straight into the glowing golden inner-ear cochlea. Silky cinematic camera motion, no text, no labels, no watermarks, no spoken dialogue."
+    },
+    {
+      "clip_index": 4,
+      "save_as": "beat_03.mp4",
+      "label": "THE MISSING BASS",
+      "first_frame": "04_beat_03.jpg",
+      "first_frame_path": "flow_packs/afternoon_recorded-voice-weird/04_beat_03.jpg",
+      "last_frame": "05_beat_04.jpg",
+      "last_frame_path": "flow_packs/afternoon_recorded-voice-weird/05_beat_04.jpg",
+      "duration_seconds": 8,
+      "aspect_ratio": "9:16",
+      "outputs": 1,
+      "prompt": "Smooth, unbroken 3D acoustic transition: glide seamlessly from the glowing skull cutaway into a macro dark-studio view of a brushed-metal condenser microphone capsule capturing only the thin sharp electric-cyan air waves while warm golden bass waves fade away behind a sleek glass acoustic barrier. Silky cinematic camera motion, no text, no labels, no watermarks, no spoken dialogue."
+    },
+    {
+      "clip_index": 5,
+      "save_as": "beat_04.mp4",
+      "label": "THE HIDDEN LAYER",
+      "first_frame": "05_beat_04.jpg",
+      "first_frame_path": "flow_packs/afternoon_recorded-voice-weird/05_beat_04.jpg",
+      "last_frame": "06_beat_05.jpg",
+      "last_frame_path": "flow_packs/afternoon_recorded-voice-weird/06_beat_05.jpg",
+      "duration_seconds": 8,
+      "aspect_ratio": "9:16",
+      "outputs": 1,
+      "prompt": "Smooth, unbroken 3D cinematic finale: the glass acoustic barrier dissolves cleanly as camera pulls gracefully back around the gleaming broadcast studio microphone floating in dark starry space, surrounded by perfectly harmonized interlocking electric-cyan and warm amber-gold acoustic light rings. Silky cinematic camera motion, no text, no labels, no watermarks, no spoken dialogue."
+    }
+  ]
+}

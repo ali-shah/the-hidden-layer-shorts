@@ -1,0 +1,57 @@
+========================================================================
+THE HIDDEN LAYER — GOOGLE FLOW VIDEO PACK (~40s SHORT | EVENING)
+Topic: How Traffic Lights Know Your Car Is Waiting
+========================================================================
+
+GOOGLE FLOW SETTINGS (Set these BEFORE clicking Generate):
+  • URL:           https://labs.google/fx/tools/flow
+  • Mode:          Frames to Video  (First Frame + Last Frame)
+  • Aspect Ratio:  9:16 (Portrait)
+  • Duration:      8 seconds
+  • Model:         Veo 3.1 Lite (10 credits/clip) or Veo 3.1 Fast (20 credits/clip)
+  • Outputs:       1  (IMPORTANT: change from 2 -> 1 so you don't pay double credits!)
+
+------------------------------------------------------------------------
+CLIP 1 of 5  ->  Save as: beat_00.mp4
+  Scene:       2 AM RED LIGHT
+  First Frame: 01_beat_00.jpg
+  Last Frame:  02_beat_01.jpg
+  Prompt:
+  Smooth, unbroken 3D documentary camera descent: glide down from the glowing red traffic light over the dark sedan on wet midnight asphalt, slicing seamlessly underground through the pavement cross-section to reveal a glowing octagonal copper wire coil buried two inches beneath the black tar seam. Silky cinematic camera motion, no text, no labels, no watermarks, no spoken dialogue.
+
+------------------------------------------------------------------------
+CLIP 2 of 5  ->  Save as: beat_01.mp4
+  Scene:       INVISIBLE FIELD
+  First Frame: 02_beat_01.jpg
+  Last Frame:  03_beat_02.jpg
+  Prompt:
+  Smooth, unbroken 3D physics transition: camera pivots closely around the buried glowing copper coil inside the asphalt cutaway as alternating electric current surges through the wire, projecting luminous emerald-green and cyan arched magnetic field lines rising smoothly up into the night lane. Silky cinematic camera motion, no text, no labels, no watermarks, no spoken dialogue.
+
+------------------------------------------------------------------------
+CLIP 3 of 5  ->  Save as: beat_02.mp4
+  Scene:       GIANT METAL DETECTOR
+  First Frame: 03_beat_02.jpg
+  Last Frame:  04_beat_03.jpg
+  Prompt:
+  Smooth, unbroken 3D X-ray engineering transition: a sleek metallic car chassis glides smoothly over the buried glowing copper loop as the green magnetic field lines warp into intense amber-gold eddy currents across the steel undercarriage, firing a bright signal pulse down the cable toward the roadside controller. Silky cinematic camera motion, no text, no labels, no watermarks, no spoken dialogue.
+
+------------------------------------------------------------------------
+CLIP 4 of 5  ->  Save as: beat_03.mp4
+  Scene:       WHY BIKES GET STUCK
+  First Frame: 04_beat_03.jpg
+  Last Frame:  05_beat_04.jpg
+  Prompt:
+  Smooth, unbroken 3D macro transition: camera glides from the metallic chassis into a close-up of a sleek carbon-fiber bicycle wheel rolling cleanly onto the glowing black tar seam in dark night asphalt, where the emerald-green magnetic field glows brightest directly above the narrow buried copper wire. Silky cinematic camera motion, no text, no labels, no watermarks, no spoken dialogue.
+
+------------------------------------------------------------------------
+CLIP 5 of 5  ->  Save as: beat_04.mp4
+  Scene:       THE HIDDEN LAYER
+  First Frame: 05_beat_04.jpg
+  Last Frame:  06_beat_05.jpg
+  Prompt:
+  Smooth, unbroken 3D cinematic finale: camera pulls smoothly upward from the glowing emerald asphalt seam into a sweeping aerial night shot of the wet city intersection as the traffic signal snaps brilliantly green and the car glides forward beneath a starry sky. Silky cinematic camera motion, no text, no labels, no watermarks, no spoken dialogue.
+
+========================================================================
+WHEN DONE — RENDER THE FINAL 40-SECOND SHORT LOCALLY IN ONE COMMAND:
+  python3 src/import_flow_clips.py --slot evening --source ~/Downloads --render
+========================================================================
