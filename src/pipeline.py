@@ -15,7 +15,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 from dotenv import load_dotenv
 
-from ai_video_engine import generate_story_clips
 from animator import generate_thumbnails, render_short_video
 from broll_engine import resolve_beat_visuals
 from sound_design import generate_scene_soundscape, mix_voice_and_soundscape
@@ -52,6 +51,8 @@ def run_slot(
     )
 
     if video_engine in ("omni", "veo"):
+        from ai_video_engine import generate_story_clips
+
         print(f"[{slot.upper()}] Generating continuous story clips with {video_engine.upper()}...", flush=True)
         generate_story_clips(
             engine=video_engine,

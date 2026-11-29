@@ -8,6 +8,8 @@ Usage:
     python3 src/export_flow_pack.py --all-slots --zip
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import shutil
