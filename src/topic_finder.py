@@ -43,7 +43,7 @@ Create ONE completely original topic in the pillar: {pillar}.
 Do NOT repeat any of these existing titles: {used_titles[-30:]}.
 
 Rules:
-- Total narration across all 7-8 beats MUST be 150 to 165 words (so it runs 52-58 seconds — close to 1 minute while staying strictly under 60s).
+- Total narration across all 5 beats MUST be 110 to 125 words (so it runs ~40 seconds).
 - Beat 1 MUST be an instant 0-3 second curiosity hook (no greetings, drop straight into a vivid everyday moment).
 - Final beat MUST be a memorable one-sentence mic-drop callback.
 - Return STRICT JSON only (no markdown fences) matching this schema:
@@ -74,7 +74,7 @@ Rules:
     if gemini_key:
         url = (
             "https://generativelanguage.googleapis.com/v1beta/models/"
-            f"gemini-2.5-flash:generateContent?key={gemini_key}"
+            f"gemini-3.8-flash:generateContent?key={gemini_key}"
         )
         resp = requests.post(
             url,

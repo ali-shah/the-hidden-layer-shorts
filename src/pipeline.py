@@ -38,7 +38,7 @@ def run_slot(
     print(f"Topic: {topic['title']} ({topic['pillar']})", flush=True)
 
     date_tag = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    suffix = f"_{video_engine}" if video_engine in ("omni", "veo") else ""
+    suffix = f"_{video_engine}" if video_engine in ("omni", "veo", "flow") else ""
     job_dir = OUTPUT_DIR / f"{date_tag}_{slot}_{topic['id']}{suffix}"
     work_dir = job_dir / "work"
     job_dir.mkdir(parents=True, exist_ok=True)
@@ -155,9 +155,9 @@ def main() -> None:
     parser.add_argument("--all-slots", action="store_true", help="Run morning, afternoon, and evening sequentially")
     parser.add_argument(
         "--video-engine",
-        choices=["auto", "omni", "veo"],
+        choices=["auto", "omni", "veo", "flow"],
         default=os.getenv("VIDEO_ENGINE", "auto"),
-        help="Visual engine: 'omni' (Gemini Omni 1.2 Flash), 'veo' (Veo 3.1 GA on Vertex AI), or 'auto'",
+        help="Visual engine: 'omni' (Gemini Omni 1.2 Flash), 'veo' (Veo 3.1 GA), 'flow' (Google Flow clips), or 'auto'",
     )
     parser.add_argument("--upload", action="store_true", help="Upload directly to YouTube Data API v3")
     parser.add_argument("--discover", action="store_true", help="Force LLM topic discovery")

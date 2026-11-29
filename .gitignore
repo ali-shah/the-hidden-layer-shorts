@@ -11,3 +11,9 @@ __pycache__/
 .DS_Store
 .venv/
 venv/
+
+# Generated AI video clip caches (large MP4s)
+assets/broll/*/omni/
+assets/broll/*/veo/
+assets/broll/*/flow/
+

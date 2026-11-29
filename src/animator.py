@@ -402,10 +402,12 @@ def render_short_video(
                 blend = blend * blend * (3.0 - 2.0 * blend)
                 frame = Image.blend(prev_frame, frame, blend)
 
-            # Apply live animated physics motion & telemetry overlay
+            # Apply live animated physics overlay (for AI cinema clips from Omni/Veo, keep ONLY the clean telemetry badge!)
+            is_ai_cinema = beat_visuals[b_idx].source_label.startswith(("omni:", "veo:", "flow:"))
+            overlay_beat = {**active_beat, "diagram": ""} if is_ai_cinema else active_beat
             frame = draw_beat_motion_overlay(
                 frame=frame,
-                beat=active_beat,
+                beat=overlay_beat,
                 beat_prog=b_prog,
                 t=t,
                 accent=accent,

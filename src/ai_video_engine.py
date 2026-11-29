@@ -1,25 +1,25 @@
 """
 AI Cinema Video Generator for The Hidden Layer:
-Supports BOTH Google's flagship video models for seamless, interlinked 1-minute Shorts:
+Supports BOTH Google's flagship video models for seamless, interlinked ~40s-55s Shorts:
 
-  1. Gemini Omni 1.2 Flash (`gemini-omni-1.2-flash`) via Gemini Interactions API
-     - Uses `GEMINI_API_KEY` (paid tier; ~$0.07/s at 720p, ~$0.10/s at 1080p)
-     - Supports first-frame -> last-frame smooth transitions (3-10s) across our
-       photorealistic 3D cutaway keyframes so all 8 beats flow as ONE story!
+  1. Gemini Omni 1.2 Flash (`gemini-omni-1.2-flash` / `gemini-omni-flash-preview`)
+     via Gemini Interactions API (`google-genai >= 3.0.0`).
+     - Uses `GEMINI_API_KEY` (paid tier)
+     - Chains consecutive photorealistic 3D cutaway keyframes (`start_frame -> end_frame`)
+       into smooth 3-10s `9:16` cinema transitions so the whole Short flows as ONE story!
   2. Veo 3.1 GA (`veo-3.1-generate-001` / `veo-3.1-fast-generate-001`) via Vertex AI
-     - Uses `GOOGLE_CLOUD_PROJECT` + `GOOGLE_APPLICATION_CREDENTIALS` (or gcloud ADC)
-     - Supports 4s/6s/8s 9:16 clips with first-frame + last-frame interpolation!
-
-Each generated clip is cached in `assets/broll/<topic_id>/<engine>/beat_XX.mp4`
-and plugged directly into our existing word-synced caption + deep-male narrator pipeline.
+     - Uses `GOOGLE_CLOUD_PROJECT` + GCP credentials
+     - Supports 4s/6s/8s `9:16` first+last frame interpolation.
 """
 
 import base64
+import math
 import os
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+import requests
 from google import genai
 from google.genai import types
 
@@ -34,7 +34,7 @@ def _build_story_motion_prompt(
     """Build a cohesive, continuous Blender/cinema motion prompt linking consecutive beats."""
     label = beat.get("label", "")
     narration = beat.get("narration", "")
-    next_label = next_beat.get("label", "") if next_beat else ""
+    custom_motion = beat.get("motion_prompt", "")
 
     if has_start_frame and has_end_frame:
         framing = (
@@ -52,12 +52,12 @@ def _build_story_motion_prompt(
             "Blender Cycles aesthetic, dark midnight studio lighting, glowing amber & cyan physics details). "
         )
 
-    continuity = f" Smoothly lead into the next story beat ({next_label})." if next_label else " Conclude with a dramatic sweeping cinematic pullback."
+    action = custom_motion if custom_motion else f"Scene '{label}': visually illustrate {narration}"
     return (
         f"{framing}"
-        f"Topic: {topic['title']}. Scene: {label}. "
-        f"Visual action matching narration: {narration}{continuity} "
-        "No on-screen text, no watermarks, no dialogue, subtle realistic ambient physics sound only."
+        f"Topic: {topic['title']}. {action} "
+        "Keep camera movement silky smooth and physically grounded. "
+        "No on-screen text, no labels, no watermarks, no spoken dialogue — subtle realistic ambient sound only."
     )
 
 
@@ -67,7 +67,7 @@ def _upload_and_wait(client: genai.Client, file_path: Path) -> Any:
         info = client.files.get(name=uploaded.name)
         state = getattr(info, "state", None)
         state_str = str(state).upper() if state else ""
-        if "ACTIVE" in state_str:
+        if "ACTIVE" in state_str or not state_str:
             return info
         if "FAILED" in state_str:
             raise RuntimeError(f"Gemini Files upload failed for {file_path.name}")
@@ -75,8 +75,32 @@ def _upload_and_wait(client: genai.Client, file_path: Path) -> Any:
     return uploaded
 
 
+def _download_omni_video(client: genai.Client, video_obj: Any, api_key: str) -> bytes:
+    """Download video bytes from an Interaction output_video object (inline data or URI)."""
+    raw_data = getattr(video_obj, "data", None)
+    if raw_data:
+        return base64.b64decode(raw_data) if isinstance(raw_data, str) else bytes(raw_data)
+
+    uri = getattr(video_obj, "uri", None)
+    name = getattr(video_obj, "name", None)
+    if name:
+        try:
+            return client.files.download(file=name)
+        except Exception:
+            pass
+    if uri:
+        try:
+            return client.files.download(file=uri)
+        except Exception:
+            r = requests.get(uri, headers={"x-goog-api-key": api_key}, timeout=120)
+            r.raise_for_status()
+            return r.content
+    raise RuntimeError(f"No downloadable data/uri on output_video: {video_obj}")
+
+
 def generate_beat_clip_omni(
     client: genai.Client,
+    api_key: str,
     prompt: str,
     duration_sec: int,
     out_mp4: Path,
@@ -85,8 +109,7 @@ def generate_beat_clip_omni(
     model: str = "gemini-omni-1.2-flash",
     resolution: str = "720p",
 ) -> Path:
-    """Generate a single 9:16 clip using Gemini Omni 1.2 Flash Interactions API."""
-    # Omni caps first+last frame interpolation at 10s, single-frame/text at 15s
+    """Generate a single 9:16 cinema clip using Gemini Omni Flash Interactions API."""
     max_dur = 10 if (first_frame and last_frame) else 15
     dur = max(3, min(max_dur, int(round(duration_sec))))
 
@@ -99,47 +122,96 @@ def generate_beat_clip_omni(
         inputs.append({"type": "image", "uri": f2.uri, "mime_type": "image/jpeg"})
     inputs.append({"type": "text", "text": prompt})
 
-    interaction = client.interactions.create(
-        model=model,
-        input=inputs,
-        response_modalities=["video"],
-        response_format={
-            "type": "video",
-            "aspect_ratio": "9:16",
-            "resolution": resolution,
-            "duration": dur,
-            "delivery": "uri",
-        },
-        timeout=600.0,
-    )
+    models_to_try = [model]
+    for fallback_m in ("gemini-omni-1.2-flash", "gemini-omni-flash-preview"):
+        if fallback_m not in models_to_try:
+            models_to_try.append(fallback_m)
 
-    # Poll if background/in-progress
-    while getattr(interaction, "status", "") in ("in_progress", "pending", "running"):
-        time.sleep(5)
-        interaction = client.interactions.get(id=interaction.id)
+    interaction = None
+    last_err: Optional[Exception] = None
+    for m_id in models_to_try:
+        for attempt in range(2):
+            try:
+                cand = client.interactions.create(
+                    model=m_id,
+                    input=inputs,
+                    background=True,
+                    store=True,
+                    response_format={
+                        "type": "video",
+                        "aspect_ratio": "9:16",
+                        "resolution": resolution,
+                        "duration": f"{dur}s",
+                        "delivery": "uri",
+                    },
+                    api_version="v1beta",
+                    timeout=600.0,
+                )
+                print(f"    [OMNI] Job {cand.id} started on {m_id} ({dur}s, {resolution})", flush=True)
 
-    # Extract video URI or inline bytes from interaction outputs
-    video_bytes: Optional[bytes] = None
+                # Poll until completed
+                for _ in range(120):
+                    status = str(getattr(cand, "status", "")).lower()
+                    if status in ("completed", "succeeded"):
+                        interaction = cand
+                        break
+                    if status in ("failed", "cancelled", "error"):
+                        errs = getattr(cand, "errors", None)
+                        raise RuntimeError(
+                            f"Gemini Omni job {cand.id} failed on {m_id} (status={status}): {errs}"
+                        )
+                    time.sleep(5)
+                    cand = client.interactions.get(id=cand.id, api_version="v1beta")
+
+                if interaction is not None:
+                    break
+            except Exception as exc:
+                last_err = exc
+                err_s = str(exc)
+                if "RESOURCE_EXHAUSTED" in err_s or "429" in err_s:
+                    if attempt == 0:
+                        print(f"    [OMNI] {m_id} returned RESOURCE_EXHAUSTED; retrying after 10s...", flush=True)
+                        time.sleep(10)
+                        continue
+                    print(f"    [OMNI] {m_id} exhausted; trying next Omni model...", flush=True)
+                    break
+                if "404" in err_s or "NOT_FOUND" in err_s:
+                    print(f"    [OMNI] {m_id} unavailable on this key; trying next Omni model...", flush=True)
+                    break
+                raise
+        if interaction is not None:
+            break
+
+    if interaction is None:
+        raise RuntimeError(f"Failed Omni video generation across {models_to_try}: {last_err}")
+
     out_vid = getattr(interaction, "output_video", None)
-    if out_vid is not None:
-        if getattr(out_vid, "data", None):
-            video_bytes = base64.b64decode(out_vid.data) if isinstance(out_vid.data, str) else out_vid.data
-        elif getattr(out_vid, "uri", None):
-            video_bytes = client.files.download(file=out_vid.uri)
-
-    if video_bytes is None:
-        for item in (getattr(interaction, "outputs", None) or []):
-            if getattr(item, "type", "") == "video":
-                if getattr(item, "data", None):
-                    video_bytes = base64.b64decode(item.data) if isinstance(item.data, str) else item.data
+    if out_vid is None:
+        # Check steps / content fallback
+        for step in (getattr(interaction, "steps", None) or []):
+            items = getattr(step, "content", None) or getattr(step, "outputs", None) or []
+            for item in items:
+                if getattr(item, "type", "") == "video":
+                    out_vid = item
                     break
-                if getattr(item, "uri", None):
-                    video_bytes = client.files.download(file=item.uri)
-                    break
+            if out_vid is not None:
+                break
 
-    if not video_bytes:
-        raise RuntimeError(f"Gemini Omni 1.2 Flash returned no video content (status={getattr(interaction, 'status', None)})")
+    if out_vid is None:
+        raise RuntimeError(
+            f"Gemini Omni completed (status={getattr(interaction, 'status', None)}) with no video output. "
+            f"Errors: {getattr(interaction, 'errors', None)}"
+        )
 
+    # Wait briefly if the output file is still marked processing
+    if getattr(out_vid, "processing", False) and getattr(out_vid, "name", None):
+        for _ in range(30):
+            finfo = client.files.get(name=out_vid.name)
+            if "ACTIVE" in str(getattr(finfo, "state", "")).upper():
+                break
+            time.sleep(2)
+
+    video_bytes = _download_omni_video(client, out_vid, api_key)
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     out_mp4.write_bytes(video_bytes)
     return out_mp4
@@ -156,9 +228,7 @@ def generate_beat_clip_veo(
     resolution: str = "720p",
 ) -> Path:
     """Generate a single 9:16 clip using Veo 3.1 GA on Google Cloud Vertex AI."""
-    # Veo 3.1 supports 4, 6, or 8 second durations
     dur = 8 if duration_sec >= 7 else (6 if duration_sec >= 5 else 4)
-
     img_arg = types.Image.from_file(location=str(first_frame)) if (first_frame and first_frame.exists()) else None
     cfg_kwargs: Dict[str, Any] = {
         "aspect_ratio": "9:16",
@@ -190,8 +260,7 @@ def generate_beat_clip_veo(
     if getattr(vid_obj, "video_bytes", None):
         out_mp4.write_bytes(vid_obj.video_bytes)
     else:
-        data = client.files.download(file=vid_obj)
-        out_mp4.write_bytes(data)
+        out_mp4.write_bytes(client.files.download(file=vid_obj))
     return out_mp4
 
 
@@ -204,29 +273,21 @@ def generate_story_clips(
 ) -> List[Path]:
     """
     Generate interconnected AI video clips for every beat in the Short using
-    either `omni` (Gemini Omni 1.2 Flash) or `veo` (Veo 3.1 GA on Vertex AI).
-    Uses consecutive 3D cutaway keyframes (beat_i -> beat_{i+1}) so scenes morph
-    smoothly into one continuous story!
+    `omni` (Gemini Omni 1.2 Flash) or `veo` (Veo 3.1 GA on Vertex AI).
+    Chains start_frame -> end_frame across beats so the entire Short flows as ONE story!
     """
     engine = engine.lower().strip()
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if engine == "omni":
-        api_key = os.getenv("GEMINI_API_KEY", "").strip()
         if not api_key:
-            raise RuntimeError(
-                "GEMINI_API_KEY is required for Gemini Omni 1.2 Flash (`gemini-omni-1.2-flash`). "
-                "Get a paid Gemini API key at https://aistudio.google.com/apikey and set GEMINI_API_KEY."
-            )
+            raise RuntimeError("GEMINI_API_KEY is required for Gemini Omni Flash.")
         client = genai.Client(api_key=api_key)
         model_id = os.getenv("OMNI_MODEL", "gemini-omni-1.2-flash")
     elif engine == "veo":
         project = os.getenv("GOOGLE_CLOUD_PROJECT", "").strip()
         location = os.getenv("GOOGLE_CLOUD_LOCATION", "us-central1").strip()
         if not project:
-            raise RuntimeError(
-                "GOOGLE_CLOUD_PROJECT (+ GCP credentials via GOOGLE_APPLICATION_CREDENTIALS or gcloud ADC) "
-                "is required for Veo 3.1 GA (`veo-3.1-generate-001`), as Veo 3.1 Preview in Gemini API "
-                "was retired Oct 22, 2026 in favor of Vertex AI GA / Gemini Omni 1.2 Flash."
-            )
+            raise RuntimeError("GOOGLE_CLOUD_PROJECT (+ GCP credentials) is required for Veo 3.1 GA.")
         client = genai.Client(vertexai=True, project=project, location=location)
         model_id = os.getenv("VEO_MODEL", "veo-3.1-generate-001")
     else:
@@ -244,23 +305,26 @@ def generate_story_clips(
             clips.append(out_mp4)
             continue
 
-        start_img = broll_base / f"beat_{idx:02d}.jpg"
-        end_img = broll_base / f"beat_{idx + 1:02d}.jpg"
+        start_rel = beat.get("start_frame")
+        end_rel = beat.get("end_frame")
+        start_img = (root_dir / start_rel) if start_rel else (broll_base / f"beat_{idx:02d}.jpg")
+        end_img = (root_dir / end_rel) if end_rel else (broll_base / f"beat_{idx + 1:02d}.jpg")
         has_start = start_img.exists()
         has_end = end_img.exists()
 
         next_beat = timed_beats[idx + 1] if idx + 1 < len(timed_beats) else None
         prompt = _build_story_motion_prompt(topic, beat, next_beat, has_start, has_end)
-        dur = max(4, int(round(beat.get("duration", 7.0))))
+        dur = max(4, min(10, int(math.ceil(beat.get("duration", 8.0)))))
 
         print(
             f"  [{engine.upper()}] Generating beat {idx + 1}/{len(timed_beats)} "
-            f"({dur}s, {resolution}, model={model_id})...",
+            f"({dur}s, {resolution}, start={start_img.name if has_start else 'none'} -> end={end_img.name if has_end else 'none'})...",
             flush=True,
         )
         if engine == "omni":
             generate_beat_clip_omni(
                 client=client,
+                api_key=api_key,
                 prompt=prompt,
                 duration_sec=dur,
                 out_mp4=out_mp4,

@@ -13,82 +13,57 @@
       {
         "label": "35,000 FEET UP",
         "diagram": "pressure_layers",
-        "metric": "ALTITUDE 35,000 FT · -55°C",
+        "metric": "35,000 FT · 8 PSI CABIN LOAD",
+        "start_frame": "assets/broll/airplane-window-hole/beat_00.jpg",
+        "end_frame": "assets/broll/airplane-window-hole/beat_01.jpg",
+        "motion_prompt": "Camera smoothly pushes toward the oval airplane passenger window with its glowing tiny pinhole, then glides sideways into a dramatic 3D fuselage cross-section revealing warm pressurized cabin air swirling intensely outward against the curved acrylic glass.",
         "video_query": "airplane window clouds",
-        "alt_video_query": "clouds above plane",
-        "nasa_query": "aircraft flight clouds",
         "sound_cue": "cabin_wind",
-        "narration": "35,000 feet up, the air outside is freezing and thin. Yet right beside your face sits a tiny hole drilled into the window."
-      },
-      {
-        "label": "THE PRESSURE TRAP",
-        "diagram": "cabin_force",
-        "metric": "CABIN LOAD · 8 PSI OUTWARD",
-        "video_query": "airplane wing clouds flight",
-        "alt_video_query": "commercial airplane takeoff",
-        "nasa_query": "jet aircraft atmosphere",
-        "sound_cue": "pressure_hiss",
-        "narration": "Inside the cabin, pressurized air pushes hundreds of pounds of force outward against every single window."
+        "narration": "35,000 feet up, cabin pressure pushes hundreds of pounds against your window. Yet right beside your face sits a tiny hole."
       },
       {
         "label": "THREE HIDDEN PANES",
         "diagram": "three_panes",
-        "metric": "3 STRETCHED ACRYLIC LAYERS",
+        "metric": "3 STRETCHED ACRYLIC PANES",
+        "start_frame": "assets/broll/airplane-window-hole/beat_01.jpg",
+        "end_frame": "assets/broll/airplane-window-hole/beat_02.jpg",
+        "motion_prompt": "From the fuselage cross-section, the metallic wall peels away in dark studio space as the oval window smoothly explodes apart horizontally into three crystal-clear curved acrylic panes framed by precision aluminum rings.",
         "video_query": "aircraft fuselage assembly",
-        "alt_video_query": "airplane cabin interior",
-        "nasa_query": "aircraft engineering test",
         "sound_cue": "mechanical_layers",
-        "narration": "Look closer and it is not one piece of glass. It is three tough acrylic panes, each doing a different job."
-      },
-      {
-        "label": "THE SCRATCH SHIELD",
-        "diagram": "scratch_pane",
-        "metric": "INNER PANE · ZERO LOAD",
-        "video_query": "passenger airplane window view",
-        "alt_video_query": "airplane cabin window",
-        "nasa_query": "airplane cockpit window",
-        "sound_cue": "plastic_tap",
-        "narration": "The inside pane you touch is just a plastic shield protecting the real window from elbows and scratches."
+        "narration": "It is not one piece of glass. It is three acrylic panes, and the inside one is just a scratch shield."
       },
       {
         "label": "THE BREATHER HOLE",
         "diagram": "breather_hole",
-        "metric": "BLEED HOLE · PRESSURE EQUALIZER",
+        "metric": "BLEED HOLE · EQUALIZES LOAD",
+        "start_frame": "assets/broll/airplane-window-hole/beat_02.jpg",
+        "end_frame": "assets/broll/airplane-window-hole/beat_04.jpg",
+        "motion_prompt": "Camera smoothly glides in macro close-up onto the middle acrylic pane's precision-drilled pinhole as luminous cyan streams of cabin air funnel through the breather hole into the gap, lighting the outer curved pane amber as it absorbs the full pressure load.",
         "video_query": "wind tunnel airflow",
-        "alt_video_query": "air pressure smoke",
-        "nasa_query": "wind tunnel airflow",
         "sound_cue": "air_bleed_hiss",
-        "narration": "Behind it sits the middle pane with that breather hole. It lets cabin air equalize so the outer pane takes almost the entire load."
+        "narration": "Behind it sits the middle pane with that breather hole. It equalizes air so the outer pane takes the entire load."
       },
       {
         "label": "THE FAIL-SAFE",
         "diagram": "backup_pane",
         "metric": "BACKUP PANE · 100% INTACT",
+        "start_frame": "assets/broll/airplane-window-hole/beat_04.jpg",
+        "end_frame": "assets/broll/airplane-window-hole/beat_05.jpg",
+        "motion_prompt": "Dramatic 3D engineering simulation: a glowing red-orange spiderweb fracture spider-cracks across the stressed outer acrylic pane in freezing wind, while immediately behind it the unstressed middle acrylic pane illuminates solid emerald-cyan holding the entire cabin pressure safely.",
         "video_query": "glass breaking slow motion",
-        "alt_video_query": "storm clouds lightning sky",
-        "nasa_query": "aircraft structural test",
         "sound_cue": "glass_crack",
-        "narration": "Because the middle pane stays unstressed, it stays brand new. If the outer pane ever cracked, that middle pane safely holds the cabin alone."
-      },
-      {
-        "label": "BUILT-IN DEFROSTER",
-        "diagram": "moisture_vent",
-        "metric": "VENTS HUMIDITY · NO FROST",
-        "video_query": "ice crystals frost timelapse",
-        "alt_video_query": "snow clouds winter sky",
-        "nasa_query": "ice clouds atmosphere",
-        "sound_cue": "frost_mist",
-        "narration": "And that same pinhole vents trapped humidity between the panes, stopping ice from frosting over your view."
+        "narration": "That keeps the middle pane completely unstressed. If the outer pane ever cracks, the middle pane safely holds the cabin."
       },
       {
         "label": "THE HIDDEN LAYER",
         "diagram": "payoff",
-        "metric": "ENGINEERED FAIL-SAFE",
+        "metric": "VALVE · BACKUP · DEFROSTER",
+        "start_frame": "assets/broll/airplane-window-hole/beat_05.jpg",
+        "end_frame": "assets/broll/airplane-window-hole/beat_07.jpg",
+        "motion_prompt": "The window panes smoothly restore and reassemble back into the gleaming commercial airliner fuselage as the camera pulls smoothly back into a sweeping cinematic aerial shot cruising over golden sunset clouds under a starry stratosphere.",
         "video_query": "airplane flying sunset clouds",
-        "alt_video_query": "jet airplane sky",
-        "nasa_query": "commercial jet flight sunset",
         "sound_cue": "jet_flyby",
-        "narration": "That tiny pinhole is not a flaw. It is a pressure valve, a backup wall, and a defroster hiding in plain sight."
+        "narration": "It also vents trapped moisture so the glass never frosts. That pinhole is a pressure valve, backup wall, and defroster in one."
       }
     ],
     "seo": {
