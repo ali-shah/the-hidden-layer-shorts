@@ -11,4 +11,3 @@ __pycache__/
 .DS_Store
 .venv/
 venv/
-node_modules/
