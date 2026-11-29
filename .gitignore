@@ -1,0 +1,13 @@
+# Secrets & local credentials (NEVER commit)
+.env
+client_secret*.json
+token*.json
+
+# Rendered outputs & caches
+output/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+.venv/
+venv/

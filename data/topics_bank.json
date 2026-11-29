@@ -1,0 +1,310 @@
+[
+  {
+    "id": "airplane-window-hole",
+    "slot_preference": "morning",
+    "pillar": "Everyday Engineering",
+    "title": "Why Airplane Windows Have That Tiny Hole",
+    "hook": "35,000 feet up, the air outside is freezing and thin. Yet right beside your face sits a tiny hole drilled into the window.",
+    "thumbnail_headline": "WHY THIS HOLE SAVES YOU",
+    "hero_image": "assets/keyframes/airplane_window.jpg",
+    "accent_color": "#FFB020",
+    "secondary_color": "#38BDF8",
+    "beats": [
+      {
+        "label": "35,000 FEET UP",
+        "diagram": "pressure_layers",
+        "metric": "ALTITUDE 35,000 FT · -55°C",
+        "video_query": "airplane window clouds",
+        "alt_video_query": "clouds above plane",
+        "nasa_query": "aircraft flight clouds",
+        "sound_cue": "cabin_wind",
+        "narration": "35,000 feet up, the air outside is freezing and thin. Yet right beside your face sits a tiny hole drilled into the window."
+      },
+      {
+        "label": "THE PRESSURE TRAP",
+        "diagram": "cabin_force",
+        "metric": "CABIN LOAD · 8 PSI OUTWARD",
+        "video_query": "airplane wing clouds flight",
+        "alt_video_query": "commercial airplane takeoff",
+        "nasa_query": "jet aircraft atmosphere",
+        "sound_cue": "pressure_hiss",
+        "narration": "Inside the cabin, pressurized air pushes hundreds of pounds of force outward against every single window."
+      },
+      {
+        "label": "THREE HIDDEN PANES",
+        "diagram": "three_panes",
+        "metric": "3 STRETCHED ACRYLIC LAYERS",
+        "video_query": "aircraft fuselage assembly",
+        "alt_video_query": "airplane cabin interior",
+        "nasa_query": "aircraft engineering test",
+        "sound_cue": "mechanical_layers",
+        "narration": "Look closer and it is not one piece of glass. It is three tough acrylic panes, each doing a different job."
+      },
+      {
+        "label": "THE SCRATCH SHIELD",
+        "diagram": "scratch_pane",
+        "metric": "INNER PANE · ZERO LOAD",
+        "video_query": "passenger airplane window view",
+        "alt_video_query": "airplane cabin window",
+        "nasa_query": "airplane cockpit window",
+        "sound_cue": "plastic_tap",
+        "narration": "The inside pane you touch is just a plastic shield protecting the real window from elbows and scratches."
+      },
+      {
+        "label": "THE BREATHER HOLE",
+        "diagram": "breather_hole",
+        "metric": "BLEED HOLE · PRESSURE EQUALIZER",
+        "video_query": "wind tunnel airflow",
+        "alt_video_query": "air pressure smoke",
+        "nasa_query": "wind tunnel airflow",
+        "sound_cue": "air_bleed_hiss",
+        "narration": "Behind it sits the middle pane with that breather hole. It lets cabin air equalize so the outer pane takes almost the entire load."
+      },
+      {
+        "label": "THE FAIL-SAFE",
+        "diagram": "backup_pane",
+        "metric": "BACKUP PANE · 100% INTACT",
+        "video_query": "glass breaking slow motion",
+        "alt_video_query": "storm clouds lightning sky",
+        "nasa_query": "aircraft structural test",
+        "sound_cue": "glass_crack",
+        "narration": "Because the middle pane stays unstressed, it stays brand new. If the outer pane ever cracked, that middle pane safely holds the cabin alone."
+      },
+      {
+        "label": "BUILT-IN DEFROSTER",
+        "diagram": "moisture_vent",
+        "metric": "VENTS HUMIDITY · NO FROST",
+        "video_query": "ice crystals frost timelapse",
+        "alt_video_query": "snow clouds winter sky",
+        "nasa_query": "ice clouds atmosphere",
+        "sound_cue": "frost_mist",
+        "narration": "And that same pinhole vents trapped humidity between the panes, stopping ice from frosting over your view."
+      },
+      {
+        "label": "THE HIDDEN LAYER",
+        "diagram": "payoff",
+        "metric": "ENGINEERED FAIL-SAFE",
+        "video_query": "airplane flying sunset clouds",
+        "alt_video_query": "jet airplane sky",
+        "nasa_query": "commercial jet flight sunset",
+        "sound_cue": "jet_flyby",
+        "narration": "That tiny pinhole is not a flaw. It is a pressure valve, a backup wall, and a defroster hiding in plain sight."
+      }
+    ],
+    "seo": {
+      "description": "Ever noticed the tiny hole at the bottom of every airplane window? It's called a breather hole, and it's a brilliant piece of aerospace engineering that manages cabin pressure, protects a fail-safe backup pane, and prevents frosting at 35,000 feet.\n\nSubscribe to The Hidden Layer for 3 daily animated explainers on everyday objects, surprising science, and how things really work.\n\n#shorts #science #engineering #aviation #howthingswork #didyouknow #thehiddenlayer",
+      "tags": [
+        "why airplane windows have a tiny hole",
+        "airplane window breather hole",
+        "how airplane windows work",
+        "aviation engineering explained",
+        "everyday engineering",
+        "how things work",
+        "science shorts",
+        "did you know",
+        "curiosity",
+        "the hidden layer"
+      ],
+      "category_id": "28"
+    }
+  },
+  {
+    "id": "recorded-voice-weird",
+    "slot_preference": "afternoon",
+    "pillar": "Human Body & Brain",
+    "title": "Why Your Own Voice Sounds So Weird Recorded",
+    "hook": "Hit play on a voice memo of yourself and instantly your brain cringes. It sounds higher, thinner, and like a total stranger.",
+    "thumbnail_headline": "YOUR SKULL LIES TO YOU",
+    "hero_image": "assets/keyframes/voice_recorded.jpg",
+    "accent_color": "#38BDF8",
+    "secondary_color": "#FFB020",
+    "beats": [
+      {
+        "label": "THE INSTANT CRINGE",
+        "diagram": "sound_waves",
+        "metric": "VOICE CONFRONTATION EFFECT",
+        "video_query": "smartphone screen audio",
+        "alt_video_query": "person using smartphone",
+        "sound_cue": "phone_chime",
+        "narration": "Hit play on a voice memo of yourself and instantly your brain cringes. It sounds higher, thinner, and like a total stranger."
+      },
+      {
+        "label": "NOT A BAD MIC",
+        "diagram": "mic_check",
+        "metric": "MEMS MIC · ACCURATE CAPTURE",
+        "video_query": "microphone recording studio",
+        "alt_video_query": "audio studio mixer",
+        "sound_cue": "mic_room",
+        "narration": "You blame your phone mic, yet everyone else on that recording sounds normal. The distortion is inside your head."
+      },
+      {
+        "label": "TRACK ONE: AIR",
+        "diagram": "air_path",
+        "metric": "AIR CONDUCTION · 343 M/S",
+        "video_query": "sound wave ripple water",
+        "alt_video_query": "people talking street",
+        "sound_cue": "air_waves",
+        "narration": "When friends hear you talk, sound waves travel strictly through the air into their ears. That is the only voice they know."
+      },
+      {
+        "label": "TRACK TWO: BONE",
+        "diagram": "bone_path",
+        "metric": "BONE CONDUCTION · SKULL PATH",
+        "video_query": "human skull anatomy 3d",
+        "alt_video_query": "mri brain scan animation",
+        "sound_cue": "bone_sub",
+        "narration": "When you speak, though, you hear a secret second track. Vibrations travel straight through your jaw and skull directly into your inner ear."
+      },
+      {
+        "label": "THE SKULL SUBWOOFER",
+        "diagram": "bass_boost",
+        "metric": "LOW FREQUENCIES · +6 dB BASS",
+        "video_query": "speaker subwoofer vibration",
+        "alt_video_query": "sound frequency cymatics",
+        "sound_cue": "bone_sub",
+        "narration": "Dense bone carries deep bass far better than air. Your skull works like a built-in subwoofer adding warmth nobody else hears."
+      },
+      {
+        "label": "THE MISSING BASS",
+        "diagram": "mic_strip",
+        "metric": "AIR TRACK ONLY · THINNER TONE",
+        "video_query": "audio waveform equalizer",
+        "alt_video_query": "oscilloscope sound wave",
+        "sound_cue": "mic_room",
+        "narration": "Microphones only capture the air track. Strip away the skull bass, and your brain panics because it breaks your mental image."
+      },
+      {
+        "label": "TRY THIS TEST",
+        "diagram": "ear_test",
+        "metric": "LIVE DEMO · PLUG YOUR EARS",
+        "video_query": "headphones music listening",
+        "alt_video_query": "human ear sound",
+        "sound_cue": "bone_sub",
+        "narration": "Plug your ears and hum right now. Hear that booming bass? That is pure bone conduction."
+      },
+      {
+        "label": "THE HIDDEN LAYER",
+        "diagram": "payoff",
+        "metric": "TWO-TRACK ACOUSTIC ILLUSION",
+        "video_query": "radio broadcast microphone",
+        "alt_video_query": "sound waves animation",
+        "sound_cue": "air_waves",
+        "narration": "Nobody else thinks your voice sounds weird. You are just meeting it without your skull's built-in bass filter."
+      }
+    ],
+    "seo": {
+      "description": "Why do we cringe the instant we hear our own recorded voice? It comes down to bone conduction: your skull boosts deep bass frequencies that only you hear—and microphones don't capture.\n\nSubscribe to The Hidden Layer for 3 daily animated explainers on everyday objects, surprising science, and how things really work.\n\n#shorts #science #psychology #humanbody #voice #didyouknow #thehiddenlayer",
+      "tags": [
+        "why does my voice sound weird recorded",
+        "bone conduction explained",
+        "human body facts",
+        "brain science shorts",
+        "audio science",
+        "how ears work",
+        "science shorts",
+        "curiosity",
+        "the hidden layer"
+      ],
+      "category_id": "28"
+    }
+  },
+  {
+    "id": "traffic-light-inductive-loop",
+    "slot_preference": "evening",
+    "pillar": "Hidden Physics",
+    "title": "How Traffic Lights Know Your Car Is Waiting",
+    "hook": "You roll up to an empty red light at two in the morning. No cameras overhead, yet seconds later it turns green just for you.",
+    "thumbnail_headline": "IT'S NOT A WEIGHT SCALE",
+    "hero_image": "assets/keyframes/traffic_light.jpg",
+    "accent_color": "#22C55E",
+    "secondary_color": "#FFB020",
+    "beats": [
+      {
+        "label": "2 AM RED LIGHT",
+        "diagram": "traffic_signal",
+        "metric": "ZERO CAMERAS · AUTO TRIGGER",
+        "video_query": "traffic light night street",
+        "alt_video_query": "city traffic night cars",
+        "sound_cue": "night_traffic",
+        "narration": "You roll up to an empty red light at two in the morning. No cameras overhead, yet seconds later it turns green just for you."
+      },
+      {
+        "label": "THE WEIGHT MYTH",
+        "diagram": "not_scale",
+        "metric": "MYTH · NOT A PRESSURE PLATE",
+        "video_query": "car driving asphalt road",
+        "alt_video_query": "car wheels highway",
+        "sound_cue": "night_traffic",
+        "narration": "Most drivers think there is a hidden scale under the road weighing their tires. There is not."
+      },
+      {
+        "label": "THE TAR LINES",
+        "diagram": "copper_loop",
+        "metric": "BURIED 2 INCHES · COPPER COIL",
+        "video_query": "road asphalt intersection",
+        "alt_video_query": "street intersection aerial",
+        "sound_cue": "electric_hum",
+        "narration": "Look down at those octagonal tar lines cut into the asphalt. Two inches underneath sits a simple loop of copper wire."
+      },
+      {
+        "label": "INVISIBLE FIELD",
+        "diagram": "magnetic_field",
+        "metric": "50 kHz MAGNETIC FIELD",
+        "video_query": "magnetic field physics",
+        "alt_video_query": "electromagnet copper coil",
+        "sound_cue": "electric_hum",
+        "narration": "A sidewalk controller sends alternating current through that coil, creating an invisible magnetic field humming above the lane."
+      },
+      {
+        "label": "GIANT METAL DETECTOR",
+        "diagram": "eddy_currents",
+        "metric": "EDDY CURRENTS → FREQUENCY SHIFT",
+        "video_query": "car engine metal mechanics",
+        "alt_video_query": "cars intersection timelapse",
+        "sound_cue": "electric_hum",
+        "narration": "Park a steel car over it and your frame disturbs that field, shifting its frequency and telling the light a car arrived."
+      },
+      {
+        "label": "WHY BIKES GET STUCK",
+        "diagram": "bike_gap",
+        "metric": "CARBON FIBER · LOW INDUCTANCE",
+        "video_query": "bicycle city street traffic",
+        "alt_video_query": "cyclist riding road",
+        "sound_cue": "bicycle_freewheel",
+        "narration": "That is why carbon fiber bikes can sit forever. Not enough metal to trip the coil."
+      },
+      {
+        "label": "THE PRO TRICK",
+        "diagram": "pro_tip",
+        "metric": "PARK DIRECTLY OVER TAR SEAM",
+        "video_query": "cycling street lane",
+        "alt_video_query": "bicycle wheel spinning",
+        "sound_cue": "bicycle_freewheel",
+        "narration": "Pro tip for riders: roll your wheels directly on top of the black tar seam where the field is strongest."
+      },
+      {
+        "label": "THE HIDDEN LAYER",
+        "diagram": "payoff",
+        "metric": "BURIED INDUCTIVE DETECTOR",
+        "video_query": "traffic light changing green",
+        "alt_video_query": "night highway cars",
+        "sound_cue": "night_traffic",
+        "narration": "The road is not weighing you at all. You are parked right on top of a buried metal detector."
+      }
+    ],
+    "seo": {
+      "description": "Traffic lights don't use weight scales to know your car is waiting at night—they use an inductive copper wire loop buried two inches under the asphalt that works like a giant metal detector.\n\nSubscribe to The Hidden Layer for 3 daily animated explainers on everyday objects, surprising science, and how things really work.\n\n#shorts #physics #engineering #cars #howthingswork #science #thehiddenlayer",
+      "tags": [
+        "how traffic lights detect cars",
+        "inductive loop traffic sensor",
+        "why traffic lights ignore bikes",
+        "everyday physics",
+        "engineering explained",
+        "how things work",
+        "science shorts",
+        "the hidden layer"
+      ],
+      "category_id": "28"
+    }
+  }
+]

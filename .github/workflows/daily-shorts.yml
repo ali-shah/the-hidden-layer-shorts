@@ -1,0 +1,91 @@
+name: Daily 3x YouTube Shorts Publisher
+
+on:
+  schedule:
+    # Morning  — 8:00 AM EST (13:00 UTC)
+    - cron: '0 13 * * *'
+    # Afternoon — 1:00 PM EST (18:00 UTC)
+    - cron: '0 18 * * *'
+    # Evening  — 7:00 PM EST (00:00 UTC)
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: 'Publishing slot to run'
+        required: true
+        default: 'morning'
+        type: choice
+        options:
+          - morning
+          - afternoon
+          - evening
+      upload:
+        description: 'Upload directly to YouTube'
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  publish-short:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install FFmpeg & fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Determine publishing slot
+        id: slot_picker
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "slot=${{ inputs.slot }}" >> $GITHUB_OUTPUT
+          else
+            HOUR=$(date -u +%H)
+            if [ "$HOUR" = "13" ]; then
+              echo "slot=morning" >> $GITHUB_OUTPUT
+            elif [ "$HOUR" = "18" ]; then
+              echo "slot=afternoon" >> $GITHUB_OUTPUT
+            else
+              echo "slot=evening" >> $GITHUB_OUTPUT
+            fi
+          fi
+
+      - name: Generate & publish Short (<60s)
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          DEFAULT_PRIVACY: public
+        run: |
+          UPLOAD_FLAG="--upload"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.upload }}" = "false" ]; then
+            UPLOAD_FLAG=""
+          fi
+          python3 src/pipeline.py --slot "${{ steps.slot_picker.outputs.slot }}" $UPLOAD_FLAG
+
+      - name: Commit updated published history
+        run: |
+          git config user.name "The Hidden Layer Bot"
+          git config user.email "bot@thehiddenlayer.local"
+          git add data/published_history.json data/topics_bank.json
+          git diff --staged --quiet || git commit -m "chore: record published ${{ steps.slot_picker.outputs.slot }} Short"
+          git push
